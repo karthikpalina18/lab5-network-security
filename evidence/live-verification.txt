@@ -1,0 +1,10 @@
+Lab 5 live integration verification
+Replay ID: 6b83d4780778491b82c835c2abf3adb9
+PASS | 33 syslog-ng events indexed in Elasticsearch
+PASS | 5 alerts indexed | 0 control alerts | all evidence IDs resolve
+PASS | 5 matching SMTP messages captured in Mailpit
+FIM-01 | high | 192.0.2.14 | 1 evidence event(s)
+IAM-01 | high | 192.0.2.13 | 1 evidence event(s)
+NET-01 | medium | 192.0.2.11 | 6 evidence event(s)
+SSH-01 | high | 192.0.2.10 | 5 evidence event(s)
+WEB-01 | medium | 192.0.2.12 | 5 evidence event(s)
