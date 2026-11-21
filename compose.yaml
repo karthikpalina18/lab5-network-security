@@ -1,0 +1,42 @@
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.0
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    volumes:
+      - elastic-data:/usr/share/elasticsearch/data
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.17.0
+    environment:
+      ELASTICSEARCH_HOSTS: '["http://elasticsearch:9200"]'
+    ports:
+      - "127.0.0.1:5601:5601"
+    depends_on:
+      - elasticsearch
+  ids:
+    image: python:3.13-slim
+    working_dir: /lab
+    command: ["python", "-u", "lab.py", "serve"]
+    environment:
+      ELASTICSEARCH_URL: http://elasticsearch:9200
+      SMTP_HOST: mailpit
+    volumes:
+      - ./lab.py:/lab/lab.py:ro
+    depends_on:
+      - elasticsearch
+      - mailpit
+  collector:
+    build: ./collector
+    ports:
+      - "127.0.0.1:5514:5514"
+    depends_on:
+      - ids
+  mailpit:
+    image: axllent/mailpit:v1.21.8
+    ports:
+      - "127.0.0.1:8025:8025"
+volumes:
+  elastic-data:
+
